@@ -189,6 +189,55 @@ export default function AdaptabloxDemo() {
             </p>
           </div>
         </div>
+        <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="demo-faketown">
+          <div className="content-stretch flex flex-col gap-[4px] items-start relative shrink-0 w-full">
+            <div className="bg-white overflow-clip relative rounded-[16px] border border-solid border-[rgba(78,78,78,0.12)] shadow-[1px_2px_5px_0px_rgba(0,0,0,0.06)] shrink-0 w-full flex flex-col">
+              <div className="content-stretch flex flex-col gap-[12px] items-start pt-[18px] md:pt-[22px] px-[17px] md:px-[24px] pb-[12px] relative shrink-0 w-full">
+                <p className="font-sans font-[510] leading-[21px] relative shrink-0 text-[#4e4e4e] text-[20px] text-nowrap" style={{ fontVariationSettings: "'wdth' 100" }}>
+                  Faketown
+                </p>
+              </div>
+              <div className="p-[8px] w-full shrink-0">
+                <FaketownEmbed />
+              </div>
+              <p className="font-sans font-normal leading-[21px] text-[#4e4e4e] text-[12px] text-center w-full px-[15px] md:px-[21px] pb-[7px] md:pb-[10px]" style={{ fontVariationSettings: "'wdth' 100" }}>
+                <a href={FAKETOWN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#2a2a2a]">
+                  A playable town of AI-driven residents whose personas, moods and memories run on A.R.C. control layers.&nbsp;↗
+                </a>
+                <br />
+                Password needed. Ask for one at{' '}
+                <a href="mailto:bart@adaptablox.com?subject=Faketown%20access" className="underline hover:text-[#2a2a2a]">bart@adaptablox.com</a>.
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col gap-[12px] items-start pb-[8px] md:pb-[12px] pt-0 px-[17px] md:px-[24px] relative shrink-0 text-[#4e4e4e] w-full">
+            <p className="font-sans font-medium relative shrink-0 text-[20px] text-nowrap">
+              What is enforced
+            </p>
+            <div className="font-sans font-normal leading-[0] min-w-full relative shrink-0 text-[15px] w-full" style={{ fontVariationSettings: "'wdth' 100" }}>
+              <ul className="list-disc mb-0">
+                <li className="mb-0 ms-[22.5px]">
+                  <span className="leading-[21px]">Each resident acts within a control layer that sets their persona, role and limits</span>
+                </li>
+                <li className="mb-0 ms-[22.5px]">
+                  <span className="leading-[21px]">The model only proposes. Every action is checked against the resident’s active layers and permitted, changed, or blocked before it happens</span>
+                </li>
+                <li className="mb-0 ms-[22.5px]">
+                  <span className="leading-[21px]">Hard limits hold whatever the model writes: curfews, places to avoid, things never to say, no rumors without the privilege to spread them</span>
+                </li>
+                <li className="mb-0 ms-[22.5px]">
+                  <span className="leading-[21px]">Roles never change from model output. Temporary layers, such as an obsession or an escalated role, take precedence and expire on schedule</span>
+                </li>
+                <li className="mb-0 ms-[22.5px]">
+                  <span className="leading-[21px]">Players can change a resident’s rules, and the resident’s behavior changes with them, on the same model</span>
+                </li>
+                <li className="ms-[22.5px]">
+                  <span className="leading-[21px]">Every proposal, decision, and layer change is recorded in a hash-chained ledger</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="demo-governed-ensemble">
           <div className="content-stretch flex flex-col gap-[4px] items-start relative shrink-0 w-full">
             <div className="bg-white overflow-clip relative rounded-[16px] border border-solid border-[rgba(78,78,78,0.12)] shadow-[1px_2px_5px_0px_rgba(0,0,0,0.06)] shrink-0 w-full flex flex-col">
@@ -354,23 +403,6 @@ export default function AdaptabloxDemo() {
               <p className="leading-[21px] mb-0">&nbsp;</p>
               <p className="leading-[21px] mb-0">No retraining occurs between contexts.</p>
             </div>
-          </div>
-        </div>
-        <div className="content-stretch flex flex-col gap-[4px] items-start relative shrink-0 w-full" data-node-id="demo-faketown">
-          <div className="bg-white overflow-clip relative rounded-[16px] border border-solid border-[rgba(78,78,78,0.12)] shadow-[1px_2px_5px_0px_rgba(0,0,0,0.06)] shrink-0 w-full flex flex-col">
-            <div className="content-stretch flex flex-col gap-[12px] items-start pt-[18px] md:pt-[22px] px-[17px] md:px-[24px] pb-[12px] relative shrink-0 w-full">
-              <p className="font-sans font-[510] leading-[21px] relative shrink-0 text-[#4e4e4e] text-[20px] text-nowrap" style={{ fontVariationSettings: "'wdth' 100" }}>
-                Faketown
-              </p>
-            </div>
-            <div className="p-[8px] w-full shrink-0">
-              <FaketownEmbed />
-            </div>
-            <p className="font-sans font-normal leading-[21px] text-[#4e4e4e] text-[12px] text-center w-full px-[15px] md:px-[21px] pb-[7px] md:pb-[10px]" style={{ fontVariationSettings: "'wdth' 100" }}>
-              <a href={FAKETOWN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#2a2a2a]">
-                A town of AI-driven characters whose personas, moods and memories run on A.R.C. control layers.&nbsp;↗
-              </a>
-            </p>
           </div>
         </div>
         <div className="content-stretch flex flex-col gap-[12px] items-start pb-[8px] md:pb-[12px] pt-0 px-[17px] md:px-[24px] relative shrink-0 text-[#4e4e4e] w-full" data-node-id="44:843">
