@@ -10,8 +10,20 @@ export const FAKETOWN_URL =
 export const FRAME_BUTTON =
   'flex items-center gap-[6px] font-sans font-medium leading-[21px] text-[14px] text-[#4e4e4e] hover:text-[#2a2a2a] cursor-pointer border-none bg-transparent p-0';
 
+// The expanded window hugs the game: its frame has the card's proportions (16:9 inside a 12px margin),
+// as big as the browser allows with 12px clear all round. Around the frame: 8px at each side and below,
+// and 39px above (8px, then the 31px title bar).
+const GAP = 12;
+const CHROME_W = 16;
+const CHROME_H = 47;
+const FRAME_W = `min(100vw - ${2 * GAP + CHROME_W}px, (100vh - ${2 * GAP + CHROME_H + 24}px) * 16 / 9 + 24px)`;
+const EXPANDED_SIZE = {
+  width: `calc(${FRAME_W} + ${CHROME_W}px)`,
+  height: `calc((${FRAME_W} - 24px) * 9 / 16 + ${24 + CHROME_H}px)`,
+};
+
 /**
- * The game's frame. `expanded` floats it over the page, nearly edge to edge, until `onClose` (the Close
+ * The game's frame. `expanded` floats it over the page, as big as fits, until `onClose` (the Close
  * button, a click outside, or Esc; while the game has the keyboard, Esc is the game's own). It's the
  * same iframe, restyled in place: moving it elsewhere in the DOM would reload the game.
  * Nothing above it may have a transform or filter, which would pin `fixed` to that element instead.
@@ -43,16 +55,17 @@ export function FaketownEmbed({ expanded, onClose }: { expanded: boolean; onClos
       <div
         className={
           expanded
-            ? 'fixed inset-[12px] z-[100] flex flex-col rounded-[16px] bg-white p-[8px] shadow-[0px_12px_48px_0px_rgba(0,0,0,0.4)]'
+            ? 'fixed inset-0 m-auto z-[100] flex flex-col rounded-[16px] bg-white p-[8px] shadow-[0px_12px_48px_0px_rgba(0,0,0,0.4)]'
             : 'absolute inset-0 flex flex-col'
         }
+        style={expanded ? EXPANDED_SIZE : undefined}
         role={expanded ? 'dialog' : undefined}
         aria-modal={expanded || undefined}
         aria-label={expanded ? 'Faketown' : undefined}
         data-no-swipe-nav
       >
         {expanded && (
-          <div className="flex shrink-0 items-center justify-between pl-[12px] pr-[8px] pb-[8px] pt-[2px]">
+          <div className="flex shrink-0 items-center h-[31px] justify-between pl-[12px] pr-[8px] pb-[8px] pt-[2px]">
             <p className="font-sans font-[510] leading-[21px] text-[#4e4e4e] text-[16px]">Faketown</p>
             <button type="button" onClick={onClose} className={FRAME_BUTTON}>
               Close<span aria-hidden="true">✕</span>
