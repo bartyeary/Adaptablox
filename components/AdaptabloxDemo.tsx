@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { SiteFooter } from '@/components/SiteFooter';
-import { FaketownEmbed, FAKETOWN_URL } from '@/components/FaketownEmbed';
+import { FaketownEmbed, FRAME_BUTTON } from '@/components/FaketownEmbed';
 
 const imgGroup28481 = "/assets/logo2.svg";
 const imgLogoIcon = "/assets/logoIcon.svg";
@@ -11,6 +11,12 @@ const imgLogoIcon = "/assets/logoIcon.svg";
 export default function AdaptabloxDemo() {
   const { activePage, navigate } = useNavigation();
   const [isAnimating, setIsAnimating] = useState(false);
+  const [faketownExpanded, setFaketownExpanded] = useState(false);
+  const expandRef = useRef<HTMLButtonElement>(null);
+  const closeFaketown = useCallback(() => {
+    setFaketownExpanded(false);
+    expandRef.current?.focus({ preventScroll: true });
+  }, []);
   
   useEffect(() => {
     console.log('AdaptabloxDemo rendered, activePage:', activePage);
@@ -192,18 +198,22 @@ export default function AdaptabloxDemo() {
         <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="demo-faketown">
           <div className="content-stretch flex flex-col gap-[4px] items-start relative shrink-0 w-full">
             <div className="bg-white overflow-clip relative rounded-[16px] border border-solid border-[rgba(78,78,78,0.12)] shadow-[1px_2px_5px_0px_rgba(0,0,0,0.06)] shrink-0 w-full flex flex-col">
-              <div className="content-stretch flex flex-col gap-[12px] items-start pt-[18px] md:pt-[22px] px-[17px] md:px-[24px] pb-[12px] relative shrink-0 w-full">
+              <div className="content-stretch flex gap-[12px] items-center justify-between pt-[18px] md:pt-[22px] px-[17px] md:px-[24px] pb-[12px] relative shrink-0 w-full">
                 <p className="font-sans font-[510] leading-[21px] relative shrink-0 text-[#4e4e4e] text-[20px] text-nowrap" style={{ fontVariationSettings: "'wdth' 100" }}>
                   Faketown
                 </p>
+                {/* Not on phones, where the game doesn't run */}
+                <div className="hidden md:block">
+                  <button ref={expandRef} type="button" onClick={() => setFaketownExpanded(true)} aria-haspopup="dialog" aria-label="Expand Faketown" className={FRAME_BUTTON}>
+                    Expand<span aria-hidden="true">↗</span>
+                  </button>
+                </div>
               </div>
               <div className="p-[8px] w-full shrink-0">
-                <FaketownEmbed />
+                <FaketownEmbed expanded={faketownExpanded} onClose={closeFaketown} />
               </div>
               <p className="font-sans font-normal leading-[21px] text-[#4e4e4e] text-[12px] text-center w-full px-[15px] md:px-[21px] pb-[7px] md:pb-[10px]" style={{ fontVariationSettings: "'wdth' 100" }}>
-                <a href={FAKETOWN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-[#2a2a2a]">
-                  A playable town of AI-driven residents whose personas, moods and memories run on A.R.C. control layers.&nbsp;↗
-                </a>
+                A playable town of AI-driven residents whose personas, moods and memories run on A.R.C. control layers.
                 <br />
                 Password needed. Ask for one at{' '}
                 <a href="mailto:bart@adaptablox.com?subject=Faketown%20access" className="underline hover:text-[#2a2a2a]">bart@adaptablox.com</a>.
