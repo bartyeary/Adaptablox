@@ -217,6 +217,8 @@ export default function AdaptabloxDemo() {
                 <br />
                 Password needed. Ask for one at{' '}
                 <a href="mailto:bart@adaptablox.com?subject=Faketown%20access" className="underline hover:text-[#2a2a2a]">bart@adaptablox.com</a>.
+                <br />
+                Needs a keyboard and mouse.
               </p>
             </div>
           </div>

@@ -10,16 +10,20 @@ export const FAKETOWN_URL =
 export const FRAME_BUTTON =
   'flex items-center gap-[6px] font-sans font-medium leading-[21px] text-[14px] text-[#4e4e4e] hover:text-[#2a2a2a] cursor-pointer border-none bg-transparent p-0';
 
-// The expanded window hugs the game: its frame has the card's proportions (16:9 inside a 12px margin),
+// The sign-in page's art and logo (public without the password), for the phone's cover
+const COVER_ART = 'https://faketown.vercel.app/login-bg.webp';
+const COVER_LOGO = 'https://faketown.vercel.app/login-logo.webp';
+
+// The expanded window hugs the game: its frame is 16:9, as the game is (framed, it fills its frame),
 // as big as the browser allows with 12px clear all round. Around the frame: 8px at each side and below,
 // and 39px above (8px, then the 31px title bar).
 const GAP = 12;
 const CHROME_W = 16;
 const CHROME_H = 47;
-const FRAME_W = `min(100vw - ${2 * GAP + CHROME_W}px, (100vh - ${2 * GAP + CHROME_H + 24}px) * 16 / 9 + 24px)`;
+const FRAME_W = `min(100vw - ${2 * GAP + CHROME_W}px, (100vh - ${2 * GAP + CHROME_H}px) * 16 / 9)`;
 const EXPANDED_SIZE = {
   width: `calc(${FRAME_W} + ${CHROME_W}px)`,
-  height: `calc((${FRAME_W} - 24px) * 9 / 16 + ${24 + CHROME_H}px)`,
+  height: `calc(${FRAME_W} * 9 / 16 + ${CHROME_H}px)`,
 };
 
 /**
@@ -48,9 +52,8 @@ export function FaketownEmbed({ expanded, onClose }: { expanded: boolean; onClos
   }, [expanded, onClose]);
 
   return (
-    // 16:9 inside a 12px margin, so the game (which fills the frame less 12px) has even padding:
-    // height = (width - 24px) * 9/16 + 24px = 56.25% of the width + 10.5px
-    <div className="relative w-full rounded-[8px] bg-[#2F3C5B]" style={{ paddingBottom: 'calc(56.25% + 10.5px)' }}>
+    // 16:9, so no navy shows round the game
+    <div className="relative w-full aspect-video rounded-[8px] bg-[#2F3C5B]">
       {expanded && <div className="fixed inset-0 z-[90] bg-[rgba(21,30,39,0.7)]" onClick={onClose} aria-hidden="true" />}
       <div
         className={
@@ -83,11 +86,18 @@ export function FaketownEmbed({ expanded, onClose }: { expanded: boolean; onClos
             className="absolute inset-0 w-full h-full hidden md:block"
             style={{ border: 'none' }}
           />
-          <div className="md:hidden absolute inset-0 flex items-center justify-center px-[24px] text-center">
-            <p className="font-sans text-[14px] leading-[20px] text-[#E8EAF2]">
-              Faketown needs a keyboard and mouse. Open this page on a computer to play.
-            </p>
-          </div>
+          {/* On phones: the cover, as on the sign-in page, opening the game's site in a new tab */}
+          <a href={FAKETOWN_URL} target="_blank" rel="noopener noreferrer" className="absolute inset-0 block md:hidden">
+            <img src={COVER_ART} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+            <img
+              src={COVER_LOGO}
+              alt="Open Faketown in a new tab"
+              width={987}
+              height={314}
+              loading="lazy"
+              className="absolute left-1/2 top-[9%] w-[58%] h-auto -translate-x-1/2"
+            />
+          </a>
         </div>
       </div>
     </div>
