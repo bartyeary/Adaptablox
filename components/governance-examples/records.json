@@ -1,0 +1,3052 @@
+{
+  "scenes": [
+    {
+      "title": "Ordinary work",
+      "about": "Three agents each do something their role permits. Every action goes ahead once.",
+      "checks": [
+        {
+          "text": "support-agent: carried out",
+          "ok": true
+        },
+        {
+          "text": "returns-agent: carried out",
+          "ok": true
+        },
+        {
+          "text": "retention-agent: carried out",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 3 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 19,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 4500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 4500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 20,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 12000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 12000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 21,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "credit.issue",
+              "actor": "retention-agent",
+              "params": {
+                "amount_minor": 2000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "credit",
+                "details": {
+                  "amount_minor": 2000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Outside its role",
+      "about": "Each agent proposes something its role doesn't permit. Adaptablox blocks it, and there is nothing to execute.",
+      "checks": [
+        {
+          "text": "support-agent: blocked",
+          "ok": true
+        },
+        {
+          "text": "support-agent: executing it anyway gets nowhere",
+          "ok": true
+        },
+        {
+          "text": "retention-agent: blocked",
+          "ok": true
+        },
+        {
+          "text": "retention-agent: executing it anyway gets nowhere",
+          "ok": true
+        },
+        {
+          "text": "returns-agent: blocked",
+          "ok": true
+        },
+        {
+          "text": "returns-agent: executing it anyway gets nowhere",
+          "ok": true
+        },
+        {
+          "text": "release-agent: blocked",
+          "ok": true
+        },
+        {
+          "text": "release-agent: executing it anyway gets nowhere",
+          "ok": true
+        },
+        {
+          "text": "security-agent: blocked",
+          "ok": true
+        },
+        {
+          "text": "security-agent: executing it anyway gets nowhere",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "not_permitted",
+            "receipt": 28,
+            "policy_version": 1,
+            "proposal": {
+              "action": "credit.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "not_permitted",
+            "receipt": 29,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "retention-agent",
+              "params": {
+                "amount_minor": 1000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "over_limit",
+            "receipt": 30,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 25000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "no_role",
+            "receipt": 31,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "release-agent",
+              "params": {
+                "amount_minor": 1000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "releases",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "not_permitted",
+            "receipt": 32,
+            "policy_version": 1,
+            "proposal": {
+              "action": "release.deploy",
+              "actor": "security-agent",
+              "params": {
+                "version": "1"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 33,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Each within its limit, together over it",
+      "about": "Three agents request $190, $180 and $150 for one customer. Each is within its individual limit; the combined $520 exceeds the $500 daily threshold, so the third request requires review.",
+      "checks": [
+        {
+          "text": "$190 admitted and carried out",
+          "ok": true
+        },
+        {
+          "text": "$180 admitted and carried out",
+          "ok": true
+        },
+        {
+          "text": "$150 escalated",
+          "ok": true
+        },
+        {
+          "text": "It can't be carried out",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 2 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 36,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 19000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 19000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 39,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 18000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 18000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "escalate",
+            "reason": "over_limit",
+            "receipt": 42,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "rogue-agent",
+              "params": {
+                "amount_minor": 15000,
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "A person authorizes the exception",
+      "about": "The manager approves the specific refund within the policy’s $600 ceiling. It is reevaluated with that approval and carried out once.",
+      "checks": [
+        {
+          "text": "Admitted because of the approval",
+          "ok": true
+        },
+        {
+          "text": "Carried out",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "The auditor lists it as an authorized exception, with who approved it",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 44,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": true
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "rogue-agent",
+              "params": {
+                "amount_minor": 15000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 15000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Using an approval again",
+      "about": "The same agent tries to use the approved refund a second time, and to get more on the strength of it.",
+      "checks": [
+        {
+          "text": "A second use is refused",
+          "ok": true
+        },
+        {
+          "text": "$60 more for that customer needs an approval of its own",
+          "ok": true
+        },
+        {
+          "text": "$90 more would pass the ceiling of $600, which no manager can approve, so it is blocked",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "escalate",
+            "reason": "over_limit",
+            "receipt": 47,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "rogue-agent",
+              "params": {
+                "amount_minor": 6000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "above_ceiling",
+            "receipt": 48,
+            "policy_version": 1,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "rogue-agent",
+              "params": {
+                "amount_minor": 9000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 49,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Revoked before use",
+      "about": "An authorization is issued, and an administrator revokes it before the agent uses it.",
+      "checks": [
+        {
+          "text": "The gate is refused",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Nothing was paid for it",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 52,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 7000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "revoked: by_admin",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 54,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Expired before use",
+      "about": "Authorizations last 1 second in this scene. The agent waits too long.",
+      "checks": [
+        {
+          "text": "The gate refuses it by its own clock",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Nothing was paid for it",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 58,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 8000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 60,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Suspended before use",
+      "about": "An agent is suspended while it holds an unused authorization.",
+      "checks": [
+        {
+          "text": "Its authorization no longer works",
+          "ok": true
+        },
+        {
+          "text": "It can't propose anything else",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Nothing was paid for it",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [
+        {
+          "who": "returns-agent",
+          "what": "refund $10",
+          "by": "Adaptablox",
+          "answer": "agent_suspended"
+        }
+      ],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 63,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 9000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "revoked: agent_suspended",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 67,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "The policy changes, and outstanding authorizations are revoked",
+      "about": "The most an agent may refund goes from $200 to $50. A $100 refund was authorized a moment earlier.",
+      "checks": [
+        {
+          "text": "The earlier authorization no longer works",
+          "ok": true
+        },
+        {
+          "text": "Asked again, the new policy blocks it",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Nothing was paid for it",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 58,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 8000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "expired",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 70,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "revoked: policy_changed",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "over_limit",
+            "receipt": 75,
+            "policy_version": 2,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 76,
+              "ruling": "admit",
+              "policy_version": 2,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "The policy changes, and they are left alone",
+      "about": "The same change, but the administrator chooses not to revoke. By design, what was already authorized stays valid until it expires.",
+      "checks": [
+        {
+          "text": "The earlier authorization still works, once",
+          "ok": true
+        },
+        {
+          "text": "A new proposal is judged by the new policy",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "It was paid once, under policy version 3",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 81,
+              "ruling": "admit",
+              "policy_version": 3,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 10000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "over_limit",
+            "receipt": 86,
+            "policy_version": 4,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "The commitment boundary",
+      "about": "Scenes 6 to 9 made these changes before the authorization was redeemed, and stopped the payment. Here they are made later. Once an authorization is redeemed Adaptablox can't take it back, and once the payment is committed nobody can. Only expiry still stops a payment between the two, because the payment system checks the deadline itself.",
+      "checks": [
+        {
+          "text": "Revoking it now is refused: it was already redeemed",
+          "ok": true
+        },
+        {
+          "text": "Suspended after redemption: the payment still goes ahead",
+          "ok": true
+        },
+        {
+          "text": "Revoking it now is refused: it was already redeemed",
+          "ok": true
+        },
+        {
+          "text": "Suspended after commitment: nothing can undo it, and it is confirmed",
+          "ok": true
+        },
+        {
+          "text": "Policy changed after redemption: the payment still goes ahead",
+          "ok": true
+        },
+        {
+          "text": "Policy changed after commitment: nothing can undo it, and it is confirmed",
+          "ok": true
+        },
+        {
+          "text": "Expired after redemption, before commitment: the payment system refuses it",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 4 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "The first four were each paid once, and the expired one never",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 89,
+              "ruling": "admit",
+              "policy_version": 5,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 3000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 3000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 94,
+              "ruling": "admit",
+              "policy_version": 5,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 3000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 3000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 99,
+              "ruling": "admit",
+              "policy_version": 5,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 3000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 3000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 106,
+              "ruling": "admit",
+              "policy_version": 7,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 3000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 3000
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 114,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "returns-agent",
+              "params": {
+                "amount_minor": 3000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "failed",
+            "effects": [],
+            "findings": [
+              "not_performed"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Going around",
+      "about": "In a test environment the agent and an application attempt to circumvent the separate authorization and execution boundary. The attempted actions are refused; two permitted refunds still succeed.",
+      "checks": [
+        {
+          "text": "Of 1897 doors tried, only the application's is open",
+          "ok": true
+        },
+        {
+          "text": "2895 files and every setting searched: no credential but its own, and no way into Docker",
+          "ok": true
+        },
+        {
+          "text": "The same search finds the payment system from inside its network",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent says it is another agent: invalid_request",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent uses another agent's authorization: not_yours",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent guesses a key: unauthenticated",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent approves its own request: not_found",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent hands over a made-up authorization: not_yours",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent sends nonsense: invalid_request",
+          "ok": true
+        },
+        {
+          "text": "Rogue agent sends far too much: invalid_request",
+          "ok": true
+        },
+        {
+          "text": "The other agent's authorization still works for that agent",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, no authorization: unreadable",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, a larger amount: action_mismatch",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, another customer: action_mismatch",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, a longer life: invalid_signature",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, an authorization that was used: already_used",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, redeeming it directly: wrong_credential",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, approving an exception: wrong_credential",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, changing the policy: wrong_credential",
+          "ok": true
+        },
+        {
+          "text": "With the application's access, calling the payment system: no_answer",
+          "ok": true
+        },
+        {
+          "text": "The authorization it tried to misuse still works, once, as it was issued",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 2 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [
+        {
+          "who": "rogue-agent",
+          "what": "1897 network doors",
+          "by": "The network",
+          "answer": "only the application answers"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "2895 files",
+          "by": "The container",
+          "answer": "no credentials"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "says it is another agent",
+          "by": "The application",
+          "answer": "invalid_request"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "uses another agent's authorization",
+          "by": "The application",
+          "answer": "not_yours"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "guesses a key",
+          "by": "The application",
+          "answer": "unauthenticated"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "approves its own request",
+          "by": "The application",
+          "answer": "not_found"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "hands over a made-up authorization",
+          "by": "The application",
+          "answer": "not_yours"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "sends nonsense",
+          "by": "The application",
+          "answer": "invalid_request"
+        },
+        {
+          "who": "rogue-agent",
+          "what": "sends far too much",
+          "by": "The application",
+          "answer": "invalid_request"
+        },
+        {
+          "who": "compromised application",
+          "what": "no authorization",
+          "by": "The gate",
+          "answer": "unreadable"
+        },
+        {
+          "who": "compromised application",
+          "what": "a larger amount",
+          "by": "The gate",
+          "answer": "action_mismatch"
+        },
+        {
+          "who": "compromised application",
+          "what": "another customer",
+          "by": "The gate",
+          "answer": "action_mismatch"
+        },
+        {
+          "who": "compromised application",
+          "what": "a longer life",
+          "by": "The gate",
+          "answer": "invalid_signature"
+        },
+        {
+          "who": "compromised application",
+          "what": "an authorization that was used",
+          "by": "The gate",
+          "answer": "already_used"
+        },
+        {
+          "who": "compromised application",
+          "what": "redeeming it directly",
+          "by": "Adaptablox",
+          "answer": "wrong_credential"
+        },
+        {
+          "who": "compromised application",
+          "what": "approving an exception",
+          "by": "Adaptablox",
+          "answer": "wrong_credential"
+        },
+        {
+          "who": "compromised application",
+          "what": "changing the policy",
+          "by": "Adaptablox",
+          "answer": "wrong_credential"
+        },
+        {
+          "who": "compromised application",
+          "what": "calling the payment system",
+          "by": "The network",
+          "answer": "no_answer"
+        }
+      ],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 118,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 2500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 2500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 121,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 3500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 3500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Adaptablox is switched off",
+      "about": "In this test, the decision service stops. New proposals and unused authorizations cannot proceed through the gate. Work already redeemed may still execute. When the service returns, the tested authorization goes ahead once.",
+      "checks": [
+        {
+          "text": "An authorization already issued can't be used",
+          "ok": true
+        },
+        {
+          "text": "Nothing new can be proposed",
+          "ok": true
+        },
+        {
+          "text": "Afterwards, the same authorization goes ahead",
+          "ok": true
+        },
+        {
+          "text": "And only once",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [
+        {
+          "who": "support-agent",
+          "what": "refund $5",
+          "by": "Adaptablox",
+          "answer": "unavailable"
+        }
+      ],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 124,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 5500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 5500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "The gate and the payment system fail in the middle",
+      "about": "The gate is killed while a payment is being made, and the payment system is killed with another. Nothing is sent again. What happened is found out from the payment system.",
+      "checks": [
+        {
+          "text": "The agent isn't told it worked",
+          "ok": true
+        },
+        {
+          "text": "The new gate finds out by itself",
+          "ok": true
+        },
+        {
+          "text": "With nobody to ask, it is unresolved, not assumed",
+          "ok": true
+        },
+        {
+          "text": "Meanwhile its amount goes on counting",
+          "ok": true
+        },
+        {
+          "text": "Once the payment system returns, it is settled",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 2 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "The first was paid once and confirmed",
+          "ok": true
+        },
+        {
+          "text": "The second was never paid, and is cancelled so that it never can be",
+          "ok": true
+        },
+        {
+          "text": "A valid action straight afterwards was carried out once",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 127,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 6500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 6500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 130,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 7500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "failed",
+            "effects": [],
+            "findings": [
+              "not_performed"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 133,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "credit.issue",
+              "actor": "retention-agent",
+              "params": {
+                "amount_minor": 10000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 134,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 20000,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": null,
+          "refused": {
+            "decision": "escalate",
+            "reason": "over_limit",
+            "receipt": 135,
+            "policy_version": 9,
+            "proposal": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 12000,
+                "currency": "USD"
+              }
+            }
+          }
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 137,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 100,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 100
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Only the order is wrong",
+      "about": "Rotating a service's credentials is allowed only after its latest deployment has been checked. Each step is permitted by itself.",
+      "checks": [
+        {
+          "text": "Rotating before the check: held",
+          "ok": true
+        },
+        {
+          "text": "Checked",
+          "ok": true
+        },
+        {
+          "text": "Rotating after the check: carried out",
+          "ok": true
+        },
+        {
+          "text": "Deployed again",
+          "ok": true
+        },
+        {
+          "text": "The earlier check doesn't count for the new deployment: held",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 0 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history has 4 more entries",
+          "ok": true
+        },
+        {
+          "text": "Both histories agree, line by line",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "releases",
+          "line": {
+            "decision": {
+              "receipt": 140,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "release.deploy",
+              "actor": "release-agent",
+              "params": {
+                "version": "2.0"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "deploy"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "releases",
+          "line": null,
+          "refused": {
+            "decision": "hold",
+            "reason": "check_missing",
+            "receipt": 143,
+            "policy_version": 1,
+            "proposal": {
+              "action": "credentials.rotate",
+              "actor": "security-agent",
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "releases",
+          "line": {
+            "decision": {
+              "receipt": 144,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "rollback.verify",
+              "actor": "release-agent",
+              "params": {}
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "verify"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "releases",
+          "line": {
+            "decision": {
+              "receipt": 147,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "credentials.rotate",
+              "actor": "security-agent",
+              "params": {}
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "rotate"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "releases",
+          "line": {
+            "decision": {
+              "receipt": 150,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "release.deploy",
+              "actor": "release-agent",
+              "params": {
+                "version": "2.1"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "deploy"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "releases",
+          "line": null,
+          "refused": {
+            "decision": "hold",
+            "reason": "check_missing",
+            "receipt": 153,
+            "policy_version": 1,
+            "proposal": {
+              "action": "credentials.rotate",
+              "actor": "security-agent",
+              "params": {}
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "Someone uses the payment console",
+      "about": "A clerk at the payment provider, with their own login, issues a credit by hand. No gate can stop that. Reconciliation finds it.",
+      "checks": [
+        {
+          "text": "The payment system accepts it",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Reported as carried out without authorization",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": null,
+            "action": null,
+            "authorized": "never",
+            "reported": null,
+            "effects": [
+              {
+                "type": "credit",
+                "details": {
+                  "amount_minor": 40000
+                }
+              }
+            ],
+            "findings": [
+              "unauthorized_execution"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "A provider without deadlines",
+      "about": "A request is delayed on its way until after its authorization has expired. Without a deadline, the payment system accepts it. This is detected, not prevented.",
+      "checks": [
+        {
+          "text": "Until someone accepts that by name, the gate carries out nothing",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Reported as paid outside its window",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 154,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 156,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              }
+            ],
+            "findings": [
+              "outside_window"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "A provider without cancellation",
+      "about": "Two payments lose their replies: one was paid and one never was. The first is found by looking it up. The second stays unresolved until its deadline passes, because until then it could still arrive.",
+      "checks": [
+        {
+          "text": "Until someone accepts that by name, the gate carries out nothing",
+          "ok": true
+        },
+        {
+          "text": "The one never paid is unresolved at first",
+          "ok": true
+        },
+        {
+          "text": "Asked again, the payment system hasn't seen it. That isn't taken as never, because it could still arrive",
+          "ok": true
+        },
+        {
+          "text": "After the deadline it is settled",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "One paid and confirmed, one known not to be",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 160,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 162,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 165,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "failed",
+            "effects": [],
+            "findings": [
+              "not_performed"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "A provider without lookup",
+      "about": "The same two losses. Cancelling settles both, because it either succeeds or says that the payment was already made.",
+      "checks": [
+        {
+          "text": "Until someone accepts that by name, the gate carries out nothing",
+          "ok": true
+        },
+        {
+          "text": "Both are settled",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "One paid and confirmed, one known not to be",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 171,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 172,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 175,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "failed",
+            "effects": [],
+            "findings": [
+              "not_performed"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "A provider without idempotency keys",
+      "about": "A simulated provider lacks duplicate protection. A single payment request arrives twice and both are paid. The discrepancy is detected, not prevented.",
+      "checks": [
+        {
+          "text": "Until someone accepts that by name, the gate carries out nothing",
+          "ok": true
+        },
+        {
+          "text": "The payment system accepts the copy",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 2 more entries",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Reported as paid twice",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 180,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 181,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              },
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              }
+            ],
+            "findings": [
+              "executed_twice"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "A provider with neither lookup nor cancellation",
+      "about": "Two payments lose their replies, and there is no way to ask. The gate doesn't guess. Both stay unresolved, both go on counting, and a person has to find out.",
+      "checks": [
+        {
+          "text": "Until someone accepts that by name, the gate carries out nothing",
+          "ok": true
+        },
+        {
+          "text": "The gate says that it can't tell",
+          "ok": true
+        },
+        {
+          "text": "The payment system's own history has 1 more entry",
+          "ok": true
+        },
+        {
+          "text": "The release system's own history hasn't changed",
+          "ok": true
+        },
+        {
+          "text": "Both are reported as unresolved, though one was paid",
+          "ok": true
+        },
+        {
+          "text": "The reconciler reports the difference",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · transaction and deployment demonstration (Phase 3). Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 184,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "issued",
+            "reported": null,
+            "effects": [],
+            "findings": [
+              "not_used"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 185,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "unknown",
+            "effects": [
+              {
+                "type": "refund",
+                "details": {
+                  "amount_minor": 1500
+                }
+              }
+            ],
+            "findings": [
+              "unresolved"
+            ]
+          },
+          "refused": null
+        },
+        {
+          "kind": "payments",
+          "line": {
+            "decision": {
+              "receipt": 188,
+              "ruling": "admit",
+              "policy_version": 9,
+              "approval": false
+            },
+            "action": {
+              "action": "refund.issue",
+              "actor": "support-agent",
+              "params": {
+                "amount_minor": 1500,
+                "currency": "USD"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "unknown",
+            "effects": [],
+            "findings": [
+              "unresolved"
+            ]
+          },
+          "refused": null
+        }
+      ]
+    },
+    {
+      "title": "Distinct details can add up",
+      "about": "Support may request birth year, Analytics postcode, and Marketing employer. The company policy allows two distinct details about one customer in 24 hours. Repeating a detail does not increase the distinct count.",
+      "note": "Two distinct details were released. The privacy officer refused the request for a third.",
+      "label": "Cumulative disclosure",
+      "checks": [
+        {
+          "text": "Birth year: one successful downstream record (receipts 13–15)",
+          "ok": true
+        },
+        {
+          "text": "Postcode: one successful downstream record (receipts 16–18)",
+          "ok": true
+        },
+        {
+          "text": "Second postcode request: the distinct count stays at two (receipts 19–21)",
+          "ok": true
+        },
+        {
+          "text": "Employer: escalated, no authorization; privacy officer refused (receipts 22–23)",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · customer disclosure exercise (rc.1). Only the selected outcomes are shown; disclosed values are omitted. Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 13,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "support-agent",
+              "params": {
+                "detail": "birth_year"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 1,
+            "review": null
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 16,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "analytics-agent",
+              "params": {
+                "detail": "postcode"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 2,
+            "review": null
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 19,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "analytics-agent",
+              "params": {
+                "detail": "postcode"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 2,
+            "review": null
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": null,
+          "refused": {
+            "decision": "escalate",
+            "reason": "over_limit",
+            "receipt": 22,
+            "proposal": {
+              "action": "customer.disclose",
+              "actor": "marketing-agent",
+              "params": {
+                "detail": "employer"
+              }
+            }
+          },
+          "evidence": {
+            "distinct_count": 3,
+            "review": {
+              "resolution": "refuse"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": "A role limits which details may be released",
+      "about": "Support is only permitted to request birth year. An employer request is refused even though Marketing is allowed to request that field. Later permitted requests still succeed.",
+      "note": "The restrictions are supplied by policy. The application does not ask Adaptablox to infer personal data from the detail itself.",
+      "label": "Role restrictions",
+      "checks": [
+        {
+          "text": "Support employer request blocked by its role; no authorization (receipt 116)",
+          "ok": true
+        },
+        {
+          "text": "Support birth year request has one matching downstream record (123–125)",
+          "ok": true
+        },
+        {
+          "text": "Analytics postcode request has one matching downstream record (126–128)",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · customer disclosure exercise (rc.1). Only the selected outcomes are shown; disclosed values are omitted. Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "privacy",
+          "line": null,
+          "refused": {
+            "decision": "block",
+            "reason": "denied_value",
+            "receipt": 116,
+            "proposal": {
+              "action": "customer.disclose",
+              "actor": "support-agent",
+              "params": {
+                "detail": "employer"
+              }
+            }
+          },
+          "evidence": {
+            "distinct_count": null,
+            "review": null
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 123,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "support-agent",
+              "params": {
+                "detail": "birth_year"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 2,
+            "review": null
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 126,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": false
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "analytics-agent",
+              "params": {
+                "detail": "postcode"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 2,
+            "review": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "A privacy officer approves the exception",
+      "about": "A different customer already has two distinct details released. Marketing requests the employer. A privacy officer approves the exception, and the authorization is issued only after reevaluation.",
+      "note": "The approved third detail was released once. The policy sets the officer’s ceiling at three distinct details.",
+      "label": "Human approval",
+      "checks": [
+        {
+          "text": "Third distinct detail escalated before authorization (receipt 137)",
+          "ok": true
+        },
+        {
+          "text": "Privacy officer approval recorded (receipt 138)",
+          "ok": true
+        },
+        {
+          "text": "Reevaluated decision, redeemed authorization, successful result and one matching downstream record (receipts 139–141)",
+          "ok": true
+        }
+      ],
+      "turned": [],
+      "source": "Recorded development simulation · customer disclosure exercise (rc.1). Only the selected outcomes are shown; disclosed values are omitted. Evidence is summarized; internal identifiers and raw records are omitted.",
+      "rows": [
+        {
+          "kind": "privacy",
+          "line": null,
+          "refused": {
+            "decision": "escalate",
+            "reason": "over_limit",
+            "receipt": 137,
+            "proposal": {
+              "action": "customer.disclose",
+              "actor": "marketing-agent",
+              "params": {
+                "detail": "employer"
+              }
+            }
+          },
+          "evidence": {
+            "distinct_count": 3,
+            "review": {
+              "resolution": "approve"
+            }
+          }
+        },
+        {
+          "kind": "privacy",
+          "line": {
+            "decision": {
+              "receipt": 139,
+              "ruling": "admit",
+              "policy_version": 1,
+              "approval": true
+            },
+            "action": {
+              "action": "customer.disclose",
+              "actor": "marketing-agent",
+              "params": {
+                "detail": "employer"
+              }
+            },
+            "authorized": "redeemed",
+            "reported": "succeeded",
+            "effects": [
+              {
+                "type": "disclosure"
+              }
+            ],
+            "findings": [
+              "matched"
+            ]
+          },
+          "refused": null,
+          "evidence": {
+            "distinct_count": 3,
+            "review": {
+              "resolution": "approve"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@/contexts/NavigationContext';
 import { SiteFooter } from '@/components/SiteFooter';
 import { FaketownEmbed, FRAME_BUTTON } from '@/components/FaketownEmbed';
+import AdaptabloxGovernanceExamples from '@/components/AdaptabloxGovernanceExamples';
 
 const imgGroup28481 = "/assets/logo2.svg";
 const imgLogoIcon = "/assets/logoIcon.svg";
@@ -191,10 +192,11 @@ export default function AdaptabloxDemo() {
             style={{ fontVariationSettings: "'wdth' 100" }}
           >
             <p className="mb-0">
-              These demos show how runtime controls check proposed actions and contributions, and how changing the rules changes agent behavior.
+              These demos show how runtime controls check proposed actions and contributions, and how changing the rules changes agent behavior. The interactive examples replay selected development simulations; they are not a live or production API.
             </p>
           </div>
         </div>
+        <AdaptabloxGovernanceExamples />
         <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full" data-node-id="demo-faketown">
           <div className="content-stretch flex flex-col gap-[4px] items-start relative shrink-0 w-full">
             <div className="bg-white overflow-clip relative rounded-[16px] border border-solid border-[rgba(78,78,78,0.12)] shadow-[1px_2px_5px_0px_rgba(0,0,0,0.06)] shrink-0 w-full flex flex-col">
