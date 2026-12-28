@@ -1,12 +1,13 @@
 import records from "./records.json";
 import { styles, markup } from "./view";
+import { compositeCases, compositeStyles, compositeMarkup, compositeProof } from "./composite";
 
 export function mountGovernanceExamples(host) {
   const root = host.shadowRoot || host.attachShadow({mode:"open"});
-  root.innerHTML = "<style>" + styles + "</style>" + markup;
+  root.innerHTML = "<style>" + styles + compositeStyles + "</style>" + markup;
 
-const $=id=>root.getElementById(id),scenes=records.scenes;
-const categories={"Transactions": [3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2], "Privacy": [22, 23, 24], "Deployment": [15], "Resilience": [12, 13, 14, 16, 17, 18, 19, 20, 21]},labels=["Role permissions", "Role restrictions", "Collective limits", "Human approval", "Single-use approval", "Revocation", "Authorization expiry", "Suspension", "Policy change", "Policy continuity", "Commitment boundary", "Bypass prevention", "Service outage", "Uncertain execution", "Action sequence", "Reconciliation", "Execution deadline", "Cancellation", "Outcome lookup", "Reconciliation", "Unresolved execution", "Cumulative disclosure", "Role restrictions", "Human approval"];
+const $=id=>root.getElementById(id),scenes=records.scenes.concat(compositeCases);
+const categories={"Transactions": [3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2], "Privacy": [22, 23, 24, 25, 26, 27], "Deployment": [15], "Resilience": [12, 13, 14, 16, 17, 18, 19, 20, 21]},labels=["Role permissions", "Role restrictions", "Collective limits", "Human approval", "Single-use approval", "Revocation", "Authorization expiry", "Suspension", "Policy change", "Policy continuity", "Commitment boundary", "Bypass prevention", "Service outage", "Uncertain execution", "Action sequence", "Reconciliation", "Execution deadline", "Cancellation", "Outcome lookup", "Reconciliation", "Unresolved execution", "Cumulative disclosure", "Role restrictions", "Human approval", ...compositeCases.map(c=>c.label)];
 const titles=['Agents act within their roles','A role limits what an agent can do','Three refunds. One shared limit.','A manager approves the exception','Approval covers one refund','Permission can be withdrawn','The authorization expires','Suspending an agent stops a refund','New policy, old permissions revoked','Existing permissions can survive a change','When is it too late to intervene?','Can an agent bypass the gate?','The decision service goes offline','A lost reply leaves two possibilities','The order of actions matters','A payment outside the gate','A late payment slips through','What if a payment can’t be cancelled?','What if a payment can’t be looked up?','One authorization. Two payments.','Two refunds remain unresolved',...scenes.slice(21).map(s=>s.title)];
 const intros={12:'The rogue agent and a compromised application try to bypass the gate. The network, application and gate reject the attempts. Two ordinary refunds still succeed.',3:'Three agents request refunds for the same customer. Each agent can issue up to $200. Together they exceed the daily review threshold by $20.',4:'The manager approves the $150 refund within the policy’s $600 ceiling. Adaptablox checks the request again before the gate sends it for payment.',6:'An administrator revokes a $70 refund authorization before the gate uses it. A separate $1 refund confirms that the payment path still works.',15:'Each deployment needs its own rollback check. After the second deployment, the earlier check no longer counts, even though the version is the same.',20:'The gate initially refuses to proceed without duplicate protection. Once that risk is accepted, the network delivers one $15 request twice. The provider pays both times.'};
 const notes={3:'The third refund needs a manager’s approval. The provider paid the first two.',4:'The exception covers this order only. The provider recorded one $150 refund.',6:'Revocation worked because the gate had yet to redeem the authorization.',15:'The gate held both attempts to rotate credentials without a current check.',12:'The two permitted support requests confirm that the payment path still works.',13:'The $55 refund went through once when service resumed.',16:'Reconciliation detected a payment made outside the gate.',17:'The provider accepted a payment after its deadline.',18:'The deadline settles how long a missing payment could still arrive.',19:'Cancellation tells the gate whether the payment already went through.',20:'The gate sent one request. The provider recorded two transactions.',21:'The provider recorded one payment. The gate cannot yet settle either request.'}
@@ -56,12 +57,31 @@ function setFaces(){
   eyes.addEventListener('animationiteration',e=>{if(e.animationName==='look')glance(eyes)});
  })
 }
+function syncNav(){
+ const sectionScenes=categories[category],single=sectionScenes.length===1;
+ $('next').disabled=single;$('back').disabled=single;
+ $('next').ariaLabel=$('next').title=single?'Only example in '+category:'Next example';
+ $('back').ariaLabel=$('back').title=single?'Only example in '+category:'Previous example';
+ $('all').ariaLabel=$('all').title=category+' examples';
+}
 function render(){
  const s=scenes[num-1];
  syncCategory();
 
- $('headline').textContent=titles[num-1];$('intro').textContent=intros[num]||s.about;
+ $('headline').textContent=titles[num-1];$('intro').textContent=intros[num]||s.intro||s.about;
  $('label').textContent=labels[num-1];
+ syncNav();
+ const isComposite=num>records.scenes.length;
+ $('frame').classList.toggle('composite-frame',isComposite);
+ if(isComposite){
+  $('turned').innerHTML='';
+  $('turned').onclick=null;
+  $('lines').innerHTML=compositeMarkup(s,esc);
+  $('meter').innerHTML='<p class="composite-foot"><strong>Research prototype.</strong> Recorded synthetic case · not part of released v1.</p>';
+  $('proof').innerHTML=compositeProof(s,esc,json);
+  setFaces();motion();return;
+ }
+
  $('turned').innerHTML=s.turned.length?'<button class="turned">'+s.turned.length+' '+(s.turned.length===1?'request':'requests')+' turned away before a decision →</button>':'';
  $('turned').onclick=()=>show('Requests turned away',s.turned.map(t=>'<p><b>'+esc(t.who)+'</b> · '+esc(t.what)+'<br>'+esc(t.by)+' · '+esc(t.answer)+'</p>').join(''))
  $('lines').style.setProperty('--speed',Math.max(5,s.rows.length*1.32+2)+'s');
@@ -73,11 +93,6 @@ function render(){
  let paid=s.rows.reduce((n,r)=>n+(r.line?.effects.length||0),0)
  $('meter').innerHTML=(num===3?'<div class="meterlabels"><b>$520 requested</b><span>$500 daily limit</span></div><div class="bar"><i style="width:36.54%;background:#477bb9"></i><i style="width:34.62%;background:#de70b8;animation-delay:.75s"></i><i style="width:28.84%;background:repeating-linear-gradient(120deg,#dfae54 0 4px,#f6ddaf 4px 8px);animation-delay:1.5s"></i><strong style="left:96.15%"></strong></div>':'')+'<p class="footnote">'+esc(s.note||notes[num]||(paid+' '+(paid===1?'execution':'executions')+' recorded. Select a row to compare the decision and the downstream record.'))+'</p>';
 
- const sectionScenes=categories[category],single=sectionScenes.length===1;
- $('next').disabled=single;$('back').disabled=single;
- $('next').ariaLabel=$('next').title=single?'Only example in '+category:'Next example';
- $('back').ariaLabel=$('back').title=single?'Only example in '+category:'Previous example';
- $('all').ariaLabel=$('all').title=category+' examples';
  const proof=s.rows.map((r,j)=>{
  let {l,f,name,action,verdict,find,auth,ex}=describe(r,j);
  return '<details id="row'+j+'"><summary>'+esc(name+' · '+action)+'<span>'+esc(find?.replaceAll('_',' ')||verdict)+'</span></summary><p>Decision receipt '+esc(l?.decision?.receipt||f?.receipt||'unavailable')+' · '+esc(verdict)+'<br>Authorization '+esc(auth||'not issued')+'<br>Downstream records · '+ex.length+'<br>Outcome · '+esc(describe(r,j).result)+'</p>'+'</details>'}).join('');
