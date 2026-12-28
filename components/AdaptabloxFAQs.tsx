@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigation } from '@/contexts/NavigationContext';
 import AxSignalsWidget from '@/components/AxSignalsWidget';
+import CompositeAdmissibility from '@/components/CompositeAdmissibility';
 import { SiteFooter } from '@/components/SiteFooter';
 
 const imgGroup28481 = "/assets/logo2.svg";
@@ -132,6 +133,11 @@ export default function AdaptabloxFAQs() {
         <div className="px-[17px] md:px-[24px] w-full">
           <AxSignalsWidget />
         </div>
+
+        <section className={sectionClass} id="composite-admissibility" aria-label="Structured composite admissibility">
+          <SectionTitle>Structured composite admissibility</SectionTitle>
+          <CompositeAdmissibility />
+        </section>
 
         <section className={sectionClass} data-node-id="system-faq-cards">
           <SectionTitle>Questions</SectionTitle>
