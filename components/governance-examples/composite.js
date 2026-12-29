@@ -49,7 +49,6 @@ export const compositeCases = [
 ];
 
 export const compositeStyles = `
-#tourView .frame.composite-frame #label{background:var(--ink);color:white}
 .composite-frame .colcap{display:none}
 .composite-flow{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:12px;margin-top:20px}
 .composite-stage{min-width:0;display:flex;flex-direction:column;gap:9px}
